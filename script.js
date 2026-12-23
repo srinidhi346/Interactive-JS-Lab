@@ -258,3 +258,208 @@ document.getElementById("promptBtn").addEventListener("click", function () {
             "Welcome, " + name.trim();
     }
 });
+const foods = [
+    { id: 1, name: "Veg Fried Rice", price: 80 },
+    { id: 2, name: "Chicken Biryani", price: 150 },
+    { id: 3, name: "Masala Dosa", price: 60 },
+    { id: 4, name: "Sandwich", price: 50 },
+    { id: 5, name: "Fresh Juice", price: 40 }
+];
+
+let shoppingCart = {};
+let nextOrderId = 101;
+
+// Display Food Menu
+
+function displayMenu(search = "") {
+    const foodList = document.getElementById("foodList");
+
+    foodList.innerHTML = "";
+
+    foods.filter(food =>
+        food.name.toLowerCase().includes(search.toLowerCase())
+    ).forEach(food => {
+        foodList.innerHTML += `
+            <div class="food-card">
+                <h3>${food.name}</h3>
+                <p>₹${food.price}</p>
+                <button class="add-btn" onclick="addToCart(${food.id})">
+                    Add to Cart
+                </button>
+            </div>
+        `;
+    });
+}
+
+// Add Item to Cart
+
+function addToCart(id) {
+    if (shoppingCart[id]) {
+        shoppingCart[id]++;
+    } else {
+        shoppingCart[id] = 1;
+    }
+
+    displayCart();
+
+    cartElement.dispatchEvent(new Event("itemAdded"));
+}
+
+// Increase or Decrease Quantity
+
+function changeQuantity(id, amount) {
+    shoppingCart[id] += amount;
+
+    if (shoppingCart[id] <= 0) {
+        delete shoppingCart[id];
+    }
+
+    displayCart();
+}
+
+// Update Quantity Directly
+
+function updateQuantity(id, quantity) {
+    quantity = Number(quantity);
+
+    if (Number.isInteger(quantity) && quantity > 0) {
+        shoppingCart[id] = quantity;
+    }
+
+    displayCart();
+}
+
+// Remove Item
+
+function removeItem(id) {
+    delete shoppingCart[id];
+    displayCart();
+}
+
+// Display Cart and Calculate Bill
+
+function displayCart() {
+    const cartItems = document.getElementById("cartItems");
+
+    cartItems.innerHTML = "";
+
+    let subtotal = 0;
+    cartQuantity = 0;
+
+    foods.forEach(food => {
+        const quantity = shoppingCart[food.id];
+
+        if (quantity) {
+            const amount = calculateTotal(food.price, quantity);
+
+            subtotal += amount;
+            cartQuantity += quantity;
+
+            cartItems.innerHTML += `
+                <tr>
+                    <td>${food.name}</td>
+                    <td>₹${food.price}</td>
+                    <td>
+                        <button onclick="changeQuantity(${food.id}, -1)">-</button>
+
+                        <input type="number" min="1"
+                            style="width:60px"
+                            value="${quantity}"
+                            onchange="updateQuantity(${food.id}, this.value)">
+
+                        <button onclick="changeQuantity(${food.id}, 1)">+</button>
+                    </td>
+                    <td>₹${amount}</td>
+                    <td>
+                        <button onclick="removeItem(${food.id})">
+                            Remove
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }
+    });
+
+    if (cartQuantity === 0) {
+        cartItems.innerHTML = `
+            <tr><td colspan="5">Your cart is empty</td></tr>
+        `;
+    }
+
+    const gst = calculateGST(subtotal);
+    const discount = calculateDiscount(subtotal);
+    const finalBill = subtotal + gst - discount;
+
+    document.getElementById("subtotal").textContent =
+        "₹" + subtotal.toFixed(2);
+
+    document.getElementById("gst").textContent =
+        "₹" + gst.toFixed(2);
+
+    document.getElementById("discount").textContent =
+        "₹" + discount.toFixed(2);
+
+    document.getElementById("total").textContent =
+        "₹" + finalBill.toFixed(2);
+}
+
+// Search Food Items
+
+const searchInput = document.getElementById("search");
+
+searchInput.addEventListener("input", function () {
+    displayMenu(this.value);
+});
+
+searchInput.addEventListener("keyup", function () {
+    displayMenu(this.value);
+});
+
+// Place Order
+
+document.getElementById("placeOrderBtn").addEventListener("click", function () {
+
+    if (cartQuantity === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    const confirmed = confirm("Do you want to place the order?");
+
+    if (!confirmed) {
+        return;
+    }
+
+    const customerName = prompt("Enter your name:");
+
+    if (!customerName || !customerName.trim()) {
+        return;
+    }
+
+    const orderId = nextOrderId++;
+    const bill = document.getElementById("total").textContent;
+
+    document.getElementById("orderStatus").textContent =
+        "Order #" + orderId + " placed by " + customerName.trim() +
+        " | Bill: " + bill;
+
+    alert("Order placed successfully! Thank you, " + customerName.trim());
+
+    document.dispatchEvent(new CustomEvent("orderPlaced", {
+        detail: {
+            orderId: orderId,
+            status: "Success"
+        }
+    }));
+
+    shoppingCart = {};
+    displayCart();
+});
+
+// Initialize Application using IIFE
+
+(function () {
+    displayMenu();
+    displayCart();
+    console.log("Food ordering system initialized");
+})();
