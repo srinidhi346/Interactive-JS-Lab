@@ -48,3 +48,60 @@ const: ${price}\n\n`;
 
     console.log(result);
 });
+// 1. Function Declaration
+
+function calculateTotal(price, quantity) {
+    return price * quantity;
+}
+
+// 2. Function Expression
+
+const calculateGST = function (amount) {
+    return amount * gstRate;
+};
+
+// 3. Arrow Function
+
+const calculateDiscount = (amount) => amount * 0.10;
+
+// Function without parameters and return value
+
+function welcome() {
+    console.log("Welcome to Campus Canteen");
+}
+
+function showFunction(message) {
+    document.getElementById("functionOutput").textContent = message;
+    console.log(message);
+}
+
+document.getElementById("declarationBtn").addEventListener("click", function () {
+    showFunction("Total Price: ₹" + calculateTotal(150, 2));
+});
+
+document.getElementById("expressionBtn").addEventListener("click", function () {
+    showFunction("GST: ₹" + calculateGST(500));
+});
+
+document.getElementById("arrowBtn").addEventListener("click", function () {
+    showFunction("Discount: ₹" + calculateDiscount(500));
+});
+
+// 4. Anonymous Function
+
+document.getElementById("anonymousBtn").addEventListener("click", function () {
+    welcome();
+    showFunction("Anonymous function executed successfully!");
+});
+
+// 5. IIFE
+
+(function () {
+    console.log("Canteen Application Initialized");
+})();
+
+document.getElementById("iifeBtn").addEventListener("click", function () {
+    (function () {
+        showFunction("IIFE executed immediately!");
+    })();
+});
