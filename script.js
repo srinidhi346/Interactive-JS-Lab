@@ -1,263 +1,6 @@
-const canteenName = "Campus Canteen";
 const gstRate = 0.05;
 let cartQuantity = 0;
 
-document.getElementById("scopeBtn").addEventListener("click", function () {
-
-    var foodItem = "Biryani";
-    let quantity = 2;
-    const price = 150;
-
-    let result = `var: ${foodItem}
-let: ${quantity}
-const: ${price}\n\n`;
-
-    // Global scope
-    result += `Global Scope: ${canteenName}\n`;
-
-    // Function scope
-    function calculateBill() {
-        let bill = price * quantity;
-        result += `Function Scope: ${bill}\n`;
-    }
-
-    calculateBill();
-
-    // Block scope
-    if (true) {
-        let discount = 50;
-        const gst = 5;
-
-        result += `Block Scope: Discount = ${discount}, GST = ${gst}%\n`;
-    }
-
-    // Lexical scope
-    function cart() {
-        let total = 500;
-
-        function displayTotal() {
-            result += `Lexical Scope: ${total}\n`;
-        }
-
-        displayTotal();
-    }
-
-    cart();
-
-    document.getElementById("scopeOutput").textContent = result;
-
-    console.log(result);
-});
-// 1. Function Declaration
-
-function calculateTotal(price, quantity) {
-    return price * quantity;
-}
-
-// 2. Function Expression
-
-const calculateGST = function (amount) {
-    return amount * gstRate;
-};
-
-// 3. Arrow Function
-
-const calculateDiscount = (amount) => amount * 0.10;
-
-// Function without parameters and return value
-
-function welcome() {
-    console.log("Welcome to Campus Canteen");
-}
-
-function showFunction(message) {
-    document.getElementById("functionOutput").textContent = message;
-    console.log(message);
-}
-
-document.getElementById("declarationBtn").addEventListener("click", function () {
-    showFunction("Total Price: ₹" + calculateTotal(150, 2));
-});
-
-document.getElementById("expressionBtn").addEventListener("click", function () {
-    showFunction("GST: ₹" + calculateGST(500));
-});
-
-document.getElementById("arrowBtn").addEventListener("click", function () {
-    showFunction("Discount: ₹" + calculateDiscount(500));
-});
-
-// 4. Anonymous Function
-
-document.getElementById("anonymousBtn").addEventListener("click", function () {
-    welcome();
-    showFunction("Anonymous function executed successfully!");
-});
-
-// 5. IIFE
-
-(function () {
-    console.log("Canteen Application Initialized");
-})();
-
-document.getElementById("iifeBtn").addEventListener("click", function () {
-    (function () {
-        showFunction("IIFE executed immediately!");
-    })();
-});
-function showEvent(message) {
-    document.getElementById("eventOutput").textContent = message;
-    console.log(message);
-}
-
-const mouseBtn = document.getElementById("mouseBtn");
-
-const mouseEvents = [
-    "click", "dblclick", "mouseover", "mouseout",
-    "mousedown", "mouseup", "mousemove"
-];
-
-mouseEvents.forEach(function (eventName) {
-    mouseBtn.addEventListener(eventName, function () {
-        showEvent("Mouse Event: " + eventName);
-    });
-});
-
-const keyboardInput = document.getElementById("keyboardInput");
-
-keyboardInput.addEventListener("keydown", function (event) {
-    showEvent("Key pressed: " + event.key);
-});
-
-keyboardInput.addEventListener("keyup", function (event) {
-    showEvent("Key released: " + event.key);
-});
-
-const formName = document.getElementById("formName");
-
-["focus", "blur", "input", "change"].forEach(function (eventName) {
-    formName.addEventListener(eventName, function () {
-        showEvent("Form Event: " + eventName + " | " + formName.value);
-    });
-});
-
-document.getElementById("eventForm").addEventListener("submit", function (event) {
-    event.preventDefault();
-    showEvent("Form submitted by " + formName.value);
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-    console.log("DOM is ready");
-});
-
-window.addEventListener("load", function () {
-    console.log("Page loaded");
-});
-
-window.addEventListener("resize", function () {
-    console.log("Window resized");
-});
-
-window.addEventListener("scroll", function () {
-    console.log("Page scrolled");
-});
-function showTrigger(message) {
-    document.getElementById("triggerOutput").textContent = message;
-    console.log(message);
-}
-
-// Inline Event Handling
-
-function inlineEvent() {
-    showTrigger("Inline event executed");
-}
-
-// DOM Event Property
-
-document.getElementById("propertyBtn").onclick = function () {
-    showTrigger("DOM event property executed");
-};
-
-// addEventListener
-
-function triggerMessage() {
-    showTrigger("Event listener executed");
-}
-
-const triggerBtn = document.getElementById("triggerBtn");
-
-triggerBtn.addEventListener("click", triggerMessage);
-
-// removeEventListener
-
-document.getElementById("removeListenerBtn").addEventListener("click", function () {
-    triggerBtn.removeEventListener("click", triggerMessage);
-    showTrigger("Event listener removed");
-});
-
-// Programmatic click
-
-document.getElementById("autoAddBtn").addEventListener("click", function () {
-    const button = document.querySelector("#foodList .add-btn");
-
-    if (button) {
-        button.click();
-        showTrigger("Item automatically added to cart");
-    } else {
-        showTrigger("No food item available");
-    }
-});
-
-// dispatchEvent
-
-const cartElement = document.getElementById("cartItems");
-
-cartElement.addEventListener("itemAdded", function () {
-    showTrigger("Custom cart update event received");
-});
-
-// CustomEvent
-
-document.addEventListener("orderPlaced", function (event) {
-    showTrigger("Order ID: " + event.detail.orderId +
-                " | Status: " + event.detail.status);
-});
-
-document.getElementById("customEventBtn").addEventListener("click", function () {
-    const orderEvent = new CustomEvent("orderPlaced", {
-        detail: {
-            orderId: 101,
-            status: "Demo Success"
-        }
-    });
-
-    document.dispatchEvent(orderEvent);
-});
-// Alert Box
-
-document.getElementById("alertBtn").addEventListener("click", function () {
-    alert("Order placed successfully!");
-});
-
-// Confirm Box
-
-document.getElementById("confirmBtn").addEventListener("click", function () {
-    const result = confirm("Do you want to place the order?");
-
-    document.getElementById("popupOutput").textContent =
-        result ? "Order Confirmed" : "Order Cancelled";
-});
-
-// Prompt Box
-
-document.getElementById("promptBtn").addEventListener("click", function () {
-    const name = prompt("Enter your name:");
-
-    if (name && name.trim()) {
-        document.getElementById("popupOutput").textContent =
-            "Welcome, " + name.trim();
-    }
-});
 const foods = [
     { id: 1, name: "Veg Fried Rice", price: 80 },
     { id: 2, name: "Chicken Biryani", price: 150 },
@@ -269,16 +12,35 @@ const foods = [
 let shoppingCart = {};
 let nextOrderId = 101;
 
-// Display Food Menu
+const cartElement = document.getElementById("cartItems");
+const searchInput = document.getElementById("search");
+
+// Calculate total price
+
+function calculateTotal(price, quantity) {
+    return price * quantity;
+}
+
+// Calculate GST and discount
+
+const calculateGST = function(amount) {
+    return amount * gstRate;
+};
+
+const calculateDiscount = (amount) => amount * 0.10;
+
+// Display food menu
 
 function displayMenu(search = "") {
     const foodList = document.getElementById("foodList");
 
+    const matchingFoods = foods.filter(food =>
+        food.name.toLowerCase().includes(search.trim().toLowerCase())
+    );
+
     foodList.innerHTML = "";
 
-    foods.filter(food =>
-        food.name.toLowerCase().includes(search.toLowerCase())
-    ).forEach(food => {
+    matchingFoods.forEach(food => {
         foodList.innerHTML += `
             <div class="food-card">
                 <h3>${food.name}</h3>
@@ -289,25 +51,33 @@ function displayMenu(search = "") {
             </div>
         `;
     });
+
+    if (matchingFoods.length === 0) {
+        foodList.textContent = "No matching food items.";
+    }
 }
 
-// Add Item to Cart
+// Add item to cart
 
 function addToCart(id) {
-    if (shoppingCart[id]) {
-        shoppingCart[id]++;
-    } else {
-        shoppingCart[id] = 1;
+    if (!foods.some(food => food.id === id)) {
+        return;
     }
+
+    shoppingCart[id] = (shoppingCart[id] || 0) + 1;
 
     displayCart();
 
     cartElement.dispatchEvent(new Event("itemAdded"));
 }
 
-// Increase or Decrease Quantity
+// Increase or decrease quantity
 
 function changeQuantity(id, amount) {
+    if (!shoppingCart[id]) {
+        return;
+    }
+
     shoppingCart[id] += amount;
 
     if (shoppingCart[id] <= 0) {
@@ -317,31 +87,29 @@ function changeQuantity(id, amount) {
     displayCart();
 }
 
-// Update Quantity Directly
+// Update quantity
 
 function updateQuantity(id, quantity) {
     quantity = Number(quantity);
 
-    if (Number.isInteger(quantity) && quantity > 0) {
+    if (shoppingCart[id] && Number.isSafeInteger(quantity) && quantity > 0) {
         shoppingCart[id] = quantity;
     }
 
     displayCart();
 }
 
-// Remove Item
+// Remove an item
 
 function removeItem(id) {
     delete shoppingCart[id];
     displayCart();
 }
 
-// Display Cart and Calculate Bill
+// Display shopping cart
 
 function displayCart() {
-    const cartItems = document.getElementById("cartItems");
-
-    cartItems.innerHTML = "";
+    cartElement.innerHTML = "";
 
     let subtotal = 0;
     cartQuantity = 0;
@@ -355,21 +123,30 @@ function displayCart() {
             subtotal += amount;
             cartQuantity += quantity;
 
-            cartItems.innerHTML += `
+            cartElement.innerHTML += `
                 <tr>
                     <td>${food.name}</td>
                     <td>₹${food.price}</td>
-                    <td>
-                        <button onclick="changeQuantity(${food.id}, -1)">-</button>
+
+                    <td class="quantity-controls">
+
+                        <button onclick="changeQuantity(${food.id}, -1)">
+                            -
+                        </button>
 
                         <input type="number" min="1"
-                            style="width:60px"
-                            value="${quantity}"
-                            onchange="updateQuantity(${food.id}, this.value)">
+                               class="quantity-input"
+                               value="${quantity}"
+                               onchange="updateQuantity(${food.id}, this.value)">
 
-                        <button onclick="changeQuantity(${food.id}, 1)">+</button>
+                        <button onclick="changeQuantity(${food.id}, 1)">
+                            +
+                        </button>
+
                     </td>
-                    <td>₹${amount}</td>
+
+                    <td>₹${amount.toFixed(2)}</td>
+
                     <td>
                         <button onclick="removeItem(${food.id})">
                             Remove
@@ -381,8 +158,10 @@ function displayCart() {
     });
 
     if (cartQuantity === 0) {
-        cartItems.innerHTML = `
-            <tr><td colspan="5">Your cart is empty</td></tr>
+        cartElement.innerHTML = `
+            <tr>
+                <td colspan="5">Your cart is empty</td>
+            </tr>
         `;
     }
 
@@ -403,30 +182,34 @@ function displayCart() {
         "₹" + finalBill.toFixed(2);
 }
 
-// Search Food Items
+// Search food items
 
-const searchInput = document.getElementById("search");
-
-searchInput.addEventListener("input", function () {
+searchInput.addEventListener("input", function() {
     displayMenu(this.value);
 });
 
-searchInput.addEventListener("keyup", function () {
-    displayMenu(this.value);
+// Cart update event
+
+cartElement.addEventListener("itemAdded", function() {
+    console.log("Cart updated");
 });
 
-// Place Order
+// Custom order event
 
-document.getElementById("placeOrderBtn").addEventListener("click", function () {
+document.addEventListener("orderPlaced", function(event) {
+    console.log("Order placed:", event.detail);
+});
+
+// Place order
+
+document.getElementById("placeOrderBtn").addEventListener("click", function() {
 
     if (cartQuantity === 0) {
         alert("Your cart is empty!");
         return;
     }
 
-    const confirmed = confirm("Do you want to place the order?");
-
-    if (!confirmed) {
+    if (!confirm("Do you want to place the order?")) {
         return;
     }
 
@@ -456,10 +239,26 @@ document.getElementById("placeOrderBtn").addEventListener("click", function () {
     displayCart();
 });
 
-// Initialize Application using IIFE
+// Initialize application
 
-(function () {
+(function() {
     displayMenu();
     displayCart();
-    console.log("Food ordering system initialized");
+    console.log("Canteen ordering system initialized");
 })();
+if (typeof Typewriter !== "undefined" &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    const typewriter = new Typewriter(
+        document.getElementById("welcomeText"),
+        {
+            delay: 60,
+            loop: false,
+            cursor: ""
+        }
+    );
+
+    typewriter
+        .typeString("Welcome to RGUKT Canteen!")
+        .start();
+}
